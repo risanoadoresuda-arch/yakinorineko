@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>🎀やきのり🐾月星座チェッカー🌙🎀</title>
+  <meta name="description" content="生年月日・出生時間・タイムゾーンから月星座を調べるシンプルな無料ツール。ゆめかわデザイン🎀" />
+  <meta property="og:title" content="ゆめかわ🌙月星座チェッカー" />
+  <meta property="og:description" content="生年月日と出生時間で月星座をチェック！ゆめかわデザインで使いやすい🎀" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#ffc7e6" />
+  <style>
+    :root{
+      --bg1:#fff5fb;
+      --bg2:#f6f8ff;
+      --p1:#ffbde3;
+      --p2:#c8c6ff;
+      --p3:#baf0ff;
+      --ink:#5a5566;
+      --card:#ffffff;
+      --accent:#ff86c8;
+      --accent-2:#9ea5ff;
+      --ok:#7dd87d;
+      --warn:#ffbf69;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",system-ui,sans-serif;
+      color:var(--ink);
+      background: radial-gradient(1200px 800px at 20% 10%, #fff0fa 0%, transparent 60%),
+                  radial-gradient(1000px 700px at 80% 0%, #f2f7ff 0%, transparent 65%),
+                  linear-gradient(180deg,var(--bg1),var(--bg2));
+    }
+    .sparkles{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.7;background-image: radial-gradient(circle at 10% 20%, rgba(255,182,235,.7) 0 1px, transparent 1px),radial-gradient(circle at 80% 30%, rgba(186,240,255,.7) 0 1px, transparent 1px),radial-gradient(circle at 40% 80%, rgba(200,198,255,.7) 0 1px, transparent 1px),radial-gradient(circle at 70% 70%, rgba(255,214,245,.8) 0 1px, transparent 1px);background-size: 140px 140px, 160px 160px, 180px 180px, 200px 200px;animation: twinkle 6s linear infinite;}
+    @keyframes twinkle{0%{opacity:.55} 50%{opacity:.95} 100%{opacity:.55}}
+    .wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:32px 20px 56px}
+    header{display:flex;flex-direction:column;align-items:center;gap:8px;margin:16px 0 12px}
+    .logo{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800;font-size:1.7rem;letter-spacing:.02em;}
+    .badge{display:inline-flex;gap:6px;align-items:center;padding:6px 12px;border-radius:999px;background:#ffffffaa;backdrop-filter:blur(6px);font-size:.85rem;border:1px solid #fff}
+    .card{background:var(--card);border-radius:20px;box-shadow:0 10px 30px rgba(120,110,140,.13);padding:18px 16px;margin-top:14px;border:1px solid #f0e9ff}
+    .grid{display:grid;grid-template-columns:1fr;gap:12px}
+    @media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}
+    label{font-size:.9rem;margin-bottom:4px;display:block}
+    .row{display:flex;gap:10px}
+    input,select,button{width:100%;border:1px solid #eadffd;background:#fff;outline:none;padding:12px 14px;border-radius:12px;font-size:1rem;color:var(--ink);box-shadow:0 1px 0 rgba(0,0,0,.02) inset;}
+    input:focus,select:focus{border-color:#d9caff;box-shadow:0 0 0 3px rgba(216,202,255,.35)}
+    button{cursor:pointer;border:none;background:linear-gradient(90deg,var(--p1),var(--p2),var(--p3));font-weight:700;letter-spacing:.02em;transition:transform .04s ease, filter .2s ease;box-shadow:0 6px 14px rgba(173,149,255,.26)}
+    button:active{transform:translateY(1px)}
+    .result{margin-top:14px;padding:14px;border-radius:16px;background:#fff7fe;border:1px dashed #ffd6ef}
+    .title{font-weight:800;font-size:1.1rem}
+    .muted{color:#7f7a8a;font-size:.9rem}
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;border:1px solid #f3e9ff;background:#fff}
+    .warn{border-color:#ffe5b8;background:#fff9ef}
+    .ok{border-color:#d9f3da;background:#f4fff4}
+    footer{margin-top:22px;text-align:center;color:#8d87a0;font-size:.85rem}
+    .small{font-size:.8rem;color:#8f88a2}
+  </style>
+</head>
+<body>
+  <div class="sparkles" aria-hidden="true"></div>
+  <div class="wrap">
+    <header>
+      <div class="logo">🎀やきのり🐾月星座チェッカー🌙🎀</div>
+      <div class="badge">無料・個人情報は保存しません</div>
+    </header>
+    <section class="card">
+      <div class="grid">
+        <div>
+          <label for="birthDate">生年月日</label>
+          <input type="date" id="birthDate" />
+        </div>
+        <div>
+          <label for="birthTime">生まれた時間</label>
+          <input type="time" id="birthTime" value="12:00" />
+        </div>
+        <div>
+          <label for="timezone">タイムゾーン</label>
+          <select id="timezone"></select>
+        </div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button id="calcBtn" aria-label="月星座を調べる">🌙 月星座を調べる</button>
+      </div>
+      <div id="result" class="result" role="status" aria-live="polite">入力して「月星座を調べる」を押してね。</div>
+      <div class="small" style="margin-top:8px">※簡易アルゴリズムのため、境目付近は数時間のズレが出る場合があります。</div>
+    </section>
+    <section class="card" style="margin-top:18px">
+      <div class="title">月星座って？</div>
+      <p class="muted">生まれた瞬間の月がどのサイン（牡羊〜魚）にいたかを示します。感情のクセ・安心ポイントなど、日常の心のトーンに関わると言われています。</p>
+      <div id="tipBox" class="small"></div>
+    </section>
+    <footer>
+      <div>© やきのりねこ</div>
+      <div class="small">このページはオフラインでも動作し、データは端末外に送信されません。</div>
+    </footer>
+  </div>
+  <script>
+    const zodiacNames=["牡羊座","牡牛座","双子座","蟹座","獅子座","乙女座","天秤座","蠍座","射手座","山羊座","水瓶座","魚座"];
+    const tips={"牡羊座":"直感に素直でフットワーク軽め。早めの返信・即行動で安心。","牡牛座":"五感が整うと安定。心地よい香り・ぬくもり・音楽でセルフケア。","双子座":"言葉で気持ちを整理。短文メモや軽いおしゃべりが心を軽くするよ。","蟹座":"ホーム感がカギ。お気に入りのマグやブランケットで安心基地を。","獅子座":"褒め言葉が栄養。小さな達成でも自分に拍手👏を忘れずに。","乙女座":"整頓で落ち着くタイプ。ToDoを3つに絞ると呼吸が深くなる。","天秤座":"美しいバランスで整う。お茶と音楽、光の角度までこだわって。","蠍座":"深い集中で満たされる。1つのことを掘る時間を確保しよう。","射手座":"外の空気でリフレッシュ。散歩や新しい知識の一口摂取が◎。","山羊座":"進捗が安心になるタイプ。小目標を区切ってチェックを刻もう。","水瓶座":"自由度が大事。自分ルールでOK、試作と実験で気分UP。","魚座":"余白がごちそう。少しぼんやりする時間や音楽で心を溶かして。"};
+    const tzSelect=document.getElementById('timezone');
+    (function initTZ(){for(let i=-12;i<=14;i++){const opt=document.createElement('option');const sign=i>=0?'+':'';opt.value=i;opt.textContent=`UTC${sign}${i}`+(i===9?"（日本）":"");if(i===guessLocalTZ())opt.selected=true;tzSelect.appendChild(opt)}})();
+    function guessLocalTZ(){return -new Date().getTimezoneOffset()/60|0}
+    document.getElementById('calcBtn').addEventListener('click',()=>{const dateStr=document.getElementById('birthDate').value.trim();const timeStr=document.getElementById('birthTime').value.trim()||'12:00';const tzOffset=parseFloat(document.getElementById('timezone').value||'9');if(!dateStr){alert('生年月日を入力してね');return;}const [y,m,d]=dateStr.split('-').map(Number);const [H,Mi]=timeStr.split(':').map(Number);const utcH=H-tzOffset;const dateUtc=new Date(Date.UTC(y,m-1,d,utcH,Mi,0));const lon=calcMoonLongitude(dateUtc);const norm=((lon%360)+360)%360;const signIdx=Math.floor(norm/30);const signName=zodiacNames[signIdx];const distToBoundary=Math.min(norm%30,30-(norm%30));const result=document.getElementById('result');const tipBox=document.getElementById('tipBox');let badge='';if(distToBoundary<0.6){badge=`<div class="pill warn">⚠ 境目とても近い（±${distToBoundary.toFixed(2)}°）→ 正確な出生時刻や専門ツールで再確認推奨</div>`;}else if(distToBoundary<1.5){badge=`<div class="pill warn">ℹ 境目が近め（±${distToBoundary.toFixed(2)}°）</div>`;}else{badge=`<div class="pill ok">✅ 判定は安定め</div>`;}result.innerHTML=`<div class="title">結果：<span style="font-size:1.15rem">${signName}</span> 🌙</div><div class="muted">月の黄経：${norm.toFixed(2)}°（${signName}の中で ${(norm%30).toFixed(2)}° ）</div><div style="margin-top:8px">${badge}</div>`;tipBox.innerHTML=`<div class="pill" style="margin-top:10px">💡 ${signName}の安心ポイント：${tips[signName]}</div>`});
+    function calcMoonLongitude(dateUtc){const msPerDay=86400000;const jdUnixEpoch=2440587.5;const jd=dateUtc.getTime()/msPerDay+jdUnixEpoch;const d=jd-2451545.0;let L0=218.3164477+13.17639648*d;let D=297.8501921+12.19074912*d;let Ms=357.5291092+0.98560028*d;let Mm=134.9633964+13.06499295*d;let F=93.2720950+13.22935024*d;L0=norm360(L0);D=norm360(D);Ms=norm360(Ms);Mm=norm360(Mm);F=norm360(F);const rad=Math.PI/180;let lon=L0+6.289*Math.sin(Mm*rad)+1.274*Math.sin((2*D-Mm)*rad)+0.658*Math.sin(2*D*rad)+0.214*Math.sin(2*Mm*rad)-0.186*Math.sin(Ms*rad)-0.114*Math.sin(2*F*rad);return norm360(lon)}
+    function norm360(deg){deg=deg%360;return deg<0?deg+360:deg}
+  </script>
+</body>
+</html>
